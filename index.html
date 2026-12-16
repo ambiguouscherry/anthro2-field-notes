@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A field-notebook study game for an Anthropology 2 (cultural anthropology) final exam.">
-<title>Field Notes · Anthro 2 Final</title>
+<title>Field Notes · An Ethnography of the Anthro 2 Final</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%232F4BA8%22/%3E%3Ctext x=%2250%22 y=%2272%22 font-size=%2266%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22 font-weight=%22bold%22%3EF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +12,8 @@
 <style>
 /* An ethnographer's notebook: ruled paper, a red margin line, indigo ink, gold for XP. */
 :root{
-  --bg:#F5F0E6; --rule:#DCE3EE; --margin:#E7A9A2; --panel:#FFFDF8; --ink:#1D2233; --muted:#5D6172;
-  --line:#CFCBC0; --accent:#2F4BA8; --accent-ink:#FFFFFF; --ok:#23794A; --bad:#B23A2E;
+  --bg:#F4EDE0; --rule:#E3DACB; --margin:#E7A9A2; --panel:#FFFDF8; --ink:#1D2233; --muted:#5D6172;
+  --line:#CFC6B6; --accent:#A8461F; --accent-ink:#FFFFFF; --ok:#23794A; --bad:#B23A2E;
   --ok-bg:#E2F1E7; --bad-bg:#F7E2DE; --card:#FFF6DA; --card-ink:#33291A; --gold:#A86A06; --gold-bg:#F8EAC7;
   --f-display:"Fraunces",Georgia,"Times New Roman",serif;
   --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -21,7 +21,7 @@
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#14161D; --rule:#20242F; --margin:#4A2A2A; --panel:#1C1F28; --ink:#ECE8DF; --muted:#A2A5B1;
-  --line:#353A48; --accent:#8EA6FF; --accent-ink:#0D1430; --ok:#5DC98A; --bad:#F2806F;
+  --line:#3E3832; --accent:#F0915F; --accent-ink:#2A1206; --ok:#5DC98A; --bad:#F2806F;
   --ok-bg:#15301F; --bad-bg:#3B1D19; --card:#2A2619; --card-ink:#F0E4C4; --gold:#F2C14E; --gold-bg:#3A2E12; color-scheme:dark}}
 
 *{box-sizing:border-box}
@@ -154,6 +154,16 @@ h2.sec{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-tra
 .brow .m{height:12px; border:1px solid var(--line); background:var(--bg)} .brow .m i{display:block; height:100%; background:var(--accent)}
 .brow span:last-child{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
 
+
+.brand{display:flex; align-items:end; gap:18px}
+.tagline{margin:8px 0 0; font-family:var(--f-display); font-style:italic; font-size:17px; color:var(--muted); max-width:44ch}
+.kin{flex:none; width:150px; height:auto; color:var(--accent); opacity:.9}
+.kin text{font-family:var(--f-mono); font-size:9px; fill:var(--muted)}
+@media (max-width:700px){.kin{display:none}}
+.feedback .flav{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.04em; color:var(--muted); margin:-2px 0 6px}
+.topic .eyebrow::before{content:"◉ "; color:var(--accent)}
+.rank .badge{border-style:double; border-width:4px}
+.qcard .meta span:first-child{border:1.5px solid currentColor; padding:0 6px; transform:rotate(-1.5deg); display:inline-block}
 #toasts{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:grid; gap:8px; z-index:60; width:min(92vw,420px); pointer-events:none}
 .toast{background:var(--ink); color:var(--bg); border:2px solid var(--gold); padding:10px 14px; display:grid; grid-template-columns:auto 1fr; gap:0 12px; align-items:center; animation:rise .35s}
 .toast i{grid-row:1 / span 2; font-style:normal; font-family:var(--f-display); font-weight:900; font-size:22px; color:var(--gold)}
@@ -193,8 +203,21 @@ const setKeys = fn => { keyHandler = fn; };
 function stopTicker(){ if(ticker){ clearInterval(ticker); ticker = null; } }
 document.addEventListener("keydown", e => { if(keyHandler && !e.metaKey && !e.ctrlKey && !e.altKey && e.target.tagName !== "INPUT") keyHandler(e); });
 
+
+/* a classic kinship chart: triangle = male, circle = female, = marriage, lines to children; "Ego" is you */
+const KIN = `<svg class="kin" viewBox="0 0 150 110" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2">
+  <polygon points="30,8 44,32 16,32"/><circle cx="104" cy="20" r="12"/>
+  <line x1="46" y1="17" x2="90" y2="17"/><line x1="46" y1="23" x2="90" y2="23"/>
+  <line x1="68" y1="23" x2="68" y2="52"/><line x1="34" y1="52" x2="104" y2="52"/>
+  <line x1="34" y1="52" x2="34" y2="62"/><line x1="104" y1="52" x2="104" y2="62"/>
+  <polygon points="34,62 48,86 20,86"/><circle cx="104" cy="74" r="12" fill="currentColor"/>
+  <text x="91" y="104" stroke="none">EGO (you)</text></svg>`;
+const OKS = ["Recorded in your field notes.","Emic and etic agree.","Your informants nod approvingly.","Rapport +1.","That goes in the monograph.","Spoken like an ethnographer."];
+const BADS = ["Culture shock happens. Note it and move on.","Every fieldworker misreads a scene sometimes.","Time to revise your field notes.","Back to the data."];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
 /* ---------- GAME FEEL ---------- */
-const RANKS = [[0,"Freshman","1"],[150,"Note Taker","2"],[500,"Participant Observer","3"],[1200,"Field Researcher","4"],[2400,"Ethnographer","5"],[4000,"Tenured Professor","6"],[6500,"Anthropology Legend","★"]];
+const RANKS = [[0,"Tourist","1"],[150,"Newcomer","2"],[500,"Participant Observer","3"],[1200,"Trusted Guest","4"],[2400,"Ethnographer","5"],[4000,"Thick Describer","6"],[6500,"Anthropology Legend","★"]];
 const rankOf = xp => { let r = 0; RANKS.forEach((k,i)=>{ if(xp >= k[0]) r = i; }); return r; };
 const combo = streak => Math.min(3, 1 + Math.floor(streak/5)*0.5);
 
@@ -218,7 +241,7 @@ function toast(icon, title, sub){
 }
 function confetti(n=44){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const cols = ["#2F4BA8","#F2C14E","#B23A2E","#8EA6FF","#23794A","#E7A9A2"];
+  const cols = ["#A8461F","#F2C14E","#2E5E4E","#F0915F","#6B4A2B","#D9A441"];
   for(let i=0;i<n;i++){ const c = document.createElement("div"); c.className = "conf";
     c.style.left = Math.random()*100 + "vw"; c.style.background = cols[i%cols.length];
     c.style.animationDuration = (1.6+Math.random()*1.6) + "s"; c.style.animationDelay = Math.random()*.3 + "s";
@@ -242,21 +265,21 @@ const topicQs = t => Q.filter(q=>q.t===t);
 const verQs = v => Q.filter(q=>verOf(q)===v);
 
 const BADGES = [
- ["first","1","First Entry","Answer one question right", s=>Object.values(s.m).some(v=>v===1)],
- ["streak10","10","On a Roll","A streak of 10", s=>s.best>=10],
- ["streak25","25","Unstoppable","A streak of 25", s=>s.best>=25],
- ["streak50","50","In the Zone","A streak of 50", s=>s.best>=50],
- ["topic","✓","Chapter Closed","Master every question in one topic", ()=>Object.keys(TOPICS).some(t=>doneShare(topicQs(t))===1)],
+ ["first","1","Into the Field","Answer one question right", s=>Object.values(s.m).some(v=>v===1)],
+ ["streak10","10","Rapport Built","A streak of 10", s=>s.best>=10],
+ ["streak25","25","Thick Description","A streak of 25", s=>s.best>=25],
+ ["streak50","50","Holistic View","A streak of 50", s=>s.best>=50],
+ ["topic","✓","Site Mapped","Master every question at one field site", ()=>Object.keys(TOPICS).some(t=>doneShare(topicQs(t))===1)],
  ["lecmaster","L","Lecture Master","Master all 155 lecture questions", ()=>doneShare(verQs("lecture"))===1],
- ["txtmaster","T","Textbook Master","Master all 155 textbook questions", ()=>doneShare(verQs("textbook"))===1],
- ["finisher","155","Finisher","Complete a full 155-question practice exam", s=>Object.keys(s.full).length>0],
+ ["txtmaster","T","Monograph Master","Master all 155 textbook questions", ()=>doneShare(verQs("textbook"))===1],
+ ["finisher","155","Full Field Season","Complete a full 155-question practice exam", s=>Object.keys(s.full).length>0],
  ["pass","70","Passing Grade","70% or better on a full practice exam", s=>Object.values(s.full).some(v=>v>=109)],
  ["ace","90","Top of the Class","90% or better on a full practice exam", s=>Object.values(s.full).some(v=>v>=140)],
- ["both","2×","Double Major","Finish both full practice exams", s=>s.full.lecture>0 && s.full.textbook>0],
- ["speed","⚡","Quick Study","15 or more in a Speed Round", s=>s.speed>=15],
- ["surv","♥","Survivor","25 or more in Three Strikes", s=>s.surv>=25],
- ["redeem","↺","Redemption","Get 10 previously missed questions right", s=>s.redeemed>=10],
- ["cards","▯","Card Shark","Clear a full flash-card deck", s=>s.cards>=1],
+ ["both","2×","Comparativist","Finish both full practice exams", s=>s.full.lecture>0 && s.full.textbook>0],
+ ["speed","⚡","Rapid Appraiser","15 or more in Rapid Appraisal", s=>s.speed>=15],
+ ["surv","♥","Culturally Adjusted","25 or more in Culture Shock", s=>s.surv>=25],
+ ["redeem","↺","Revised Fieldnotes","Get 10 previously missed questions right", s=>s.redeemed>=10],
+ ["cards","J","Jotting Pro","Clear a full jottings deck", s=>s.cards>=1],
 ];
 function checkBadges(){
   let got = false;
@@ -266,7 +289,7 @@ function checkBadges(){
 
 /* ---------- SHARED UI ---------- */
 function bar(title, extra=""){
-  return `<div class="bar"><button class="back" id="back">← Notebook</button><span class="title">${esc(title)}</span><span class="right">${extra}</span></div>`;
+  return `<div class="bar"><button class="back" id="back">← Field notebook</button><span class="title">${esc(title)}</span><span class="right">${extra}</span></div>`;
 }
 const bindBack = () => { const b = document.getElementById("back"); if(b) b.onclick = () => { stopTicker(); home(); }; };
 function examCountdown(){
@@ -289,7 +312,7 @@ function home(){
   const verCard = (v) => {
     const V = VERSIONS[v], qs = verQs(v), done = qs.filter(q=>save.m[q.id]===1).length, run = save.runs[v];
     return `<div class="ver">
-      <div class="eyebrow">Practice exam ${v==="lecture"?"A":"B"}</div>
+      <div class="eyebrow">Field season ${v==="lecture"?"A":"B"} · practice exam</div>
       <h3>${esc(V.name)}</h3>
       <p>${qs.length} multiple-choice questions.${save.full[v] ? ` Best full run: <b>${save.full[v]}/155</b>.` : ""}</p>
       <div class="meter"><i style="width:${100*done/qs.length}%"></i></div>
@@ -297,20 +320,20 @@ function home(){
       <div class="row">
         <button class="btn sm" data-full="${v}">${run ? `Resume full exam (${run.i}/${run.ids.length})` : "Full exam · 155"}</button>
         <button class="btn ghost sm" data-quick="${v}">Quick 25</button>
-        <button class="btn ghost sm" data-cards="${v}">Flash cards</button>
+        <button class="btn ghost sm" data-cards="${v}">Jottings (flash cards)</button>
       </div></div>`;
   };
   const topicCard = ([k,t]) => {
     const qs = topicQs(k), p = doneShare(qs);
     return `<button class="topic ${p===1?"cleared":""}" data-topic="${k}">
-      <span class="eyebrow">${t.v==="lecture"?"Lecture":"Textbook"} · ${qs.length} Qs</span>
+      <span class="eyebrow">Site ${String(Object.keys(TOPICS).indexOf(k)+1).padStart(2,"0")} · ${t.v==="lecture"?"Lecture":"Textbook"} · ${qs.length} Qs</span>
       <b>${esc(t.name)}</b><span class="bl">${esc(t.blurb)}</span>
       <div class="meter"><i style="width:${100*p}%"></i></div>
       <span class="pct"><span>${p===1?"Mastered ✓":"Mastered"}</span><span>${Math.round(100*p)}%</span></span></button>`;
   };
   $app.innerHTML = `
   <header class="top">
-    <div><div class="eyebrow">Anthropology 2 · Cultural Anthropology · Final exam</div><h1>Field <span>Notes</span></h1></div>
+    <div class="brand"><div><div class="eyebrow">Anthropology 2 · Cultural Anthropology · Final exam</div><h1>Field <span>Notes</span></h1><p class="tagline">Participant observation of one final exam. Study the culture, learn the terms, earn your rapport.</p></div>${KIN}</div>
     <div class="stats">
       <div class="stat"><b>${total}%</b><small>Mastered</small></div>
       <div class="stat"><b>${save.best}</b><small>Best streak</small></div>
@@ -324,21 +347,21 @@ function home(){
     <div class="xpbar"><i style="width:${100*span}%"></i></div>
   </section>
 
-  <h2 class="sec">The two practice exams · every answer is checked right away</h2>
+  <h2 class="sec">Two field seasons · the full practice exams, every answer checked on the spot</h2>
   <section class="versions">${verCard("lecture")}${verCard("textbook")}</section>
 
-  <h2 class="sec">Study by topic · 10 questions a round, unmastered ones first</h2>
+  <h2 class="sec">Field sites · 10 questions a visit, the ones you haven't mastered first</h2>
   <section class="topics">${Object.entries(TOPICS).map(topicCard).join("")}</section>
 
-  <h2 class="sec">Game modes</h2>
+  <h2 class="sec">Research methods · game modes</h2>
   <section class="modes">
-    <button class="mode primary" data-mode="mixed"><span class="ico">50</span><b>Mixed Mock Final</b><span>25 lecture + 25 textbook, shuffled, with a clock</span></button>
-    <button class="mode" data-mode="speed"><span class="ico">⚡</span><b>Speed Round</b><span>60 seconds, two choices each, −3 s per miss ${save.speed?`<em>best ${save.speed}</em>`:""}</span></button>
-    <button class="mode" data-mode="surv"><span class="ico">♥</span><b>Three Strikes</b><span>Three wrong answers and you're out ${save.surv?`<em>best ${save.surv}</em>`:""}</span></button>
-    ${missed ? `<button class="mode" data-mode="review"><span class="ico">↺</span><b>Revisit Misses</b><span>Retry the ${missed} question${missed>1?"s":""} you last got wrong</span></button>` : ""}
+    <button class="mode primary" data-mode="mixed"><span class="ico">50</span><b>The Comparative Method</b><span>Mixed mock final: 25 lecture + 25 textbook, shuffled, on the clock</span></button>
+    <button class="mode" data-mode="speed"><span class="ico">⚡</span><b>Rapid Appraisal</b><span>60 seconds, two choices each, −3 s per miss ${save.speed?`<em>best ${save.speed}</em>`:""}</span></button>
+    <button class="mode" data-mode="surv"><span class="ico">♥</span><b>Culture Shock</b><span>Three wrong answers and culture shock wins ${save.surv?`<em>best ${save.surv}</em>`:""}</span></button>
+    ${missed ? `<button class="mode" data-mode="review"><span class="ico">↺</span><b>Revisit Your Informants</b><span>Retry the ${missed} question${missed>1?"s":""} you last got wrong</span></button>` : ""}
   </section>
 
-  <h2 class="sec">Badges</h2>
+  <h2 class="sec">Fieldwork honors · badges</h2>
   <section class="badges">${BADGES.map(b=>`<div class="bdg ${save.badges[b[0]]?"on":""}"><i>${esc(b[1])}</i><b>${esc(b[2])}</b><small>${esc(b[3])}</small></div>`).join("")}</section>
 
   <p class="note" style="margin-top:18px">${Q.length} questions from two study sets: the lecture-notes practice quiz and the textbook special-sections practice exam, word for word. Answer choices are shuffled each time, so you learn the answer rather than the letter. Progress saves in this browser only.
@@ -348,7 +371,7 @@ function home(){
   $app.querySelectorAll("[data-quick]").forEach(b => b.onclick = () => { const v = b.dataset.quick; quiz(pickFresh(verQs(v), 25), VERSIONS[v].short + " · Quick 25"); });
   $app.querySelectorAll("[data-cards]").forEach(b => b.onclick = () => cards(b.dataset.cards));
   $app.querySelectorAll("[data-topic]").forEach(b => b.onclick = () => { const t = b.dataset.topic; quiz(pickFresh(topicQs(t), 10), TOPICS[t].name); });
-  const modes = { mixed: mixedMock, speed: speedRound, surv: () => quiz(shuffle(Q), "Three Strikes", {lives:3}), review: () => quiz(shuffle(Q.filter(q=>save.m[q.id]===0)), "Revisit Misses") };
+  const modes = { mixed: mixedMock, speed: speedRound, surv: () => quiz(shuffle(Q), "Culture Shock", {lives:3}), review: () => quiz(shuffle(Q.filter(q=>save.m[q.id]===0)), "Revisit Your Informants") };
   $app.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => modes[b.dataset.mode]());
   document.getElementById("examdate").onchange = e => { save.exam = e.target.value; persist(); home(); };
   document.getElementById("snd").onclick = () => { save.snd = save.snd ? 0 : 1; persist(); home(); };
@@ -360,11 +383,11 @@ function pickFresh(qs, n){
   const w = q => save.m[q.id]===0 ? 0 : save.m[q.id]===undefined ? 1 : 2;
   return shuffle(qs).sort((a,b)=>w(a)-w(b)).slice(0,n);
 }
-function mixedMock(){ quiz(shuffle(pickFresh(verQs("lecture"),25).concat(pickFresh(verQs("textbook"),25))), "Mixed Mock Final", {clock:true, breakdown:true}); }
+function mixedMock(){ quiz(shuffle(pickFresh(verQs("lecture"),25).concat(pickFresh(verQs("textbook"),25))), "The Comparative Method", {clock:true, breakdown:true}); }
 function fullExam(v){
   let run = save.runs[v];
   if(!run){ run = save.runs[v] = {ids: shuffle(verQs(v)).map(q=>q.id), i:0, score:0, miss:[], secs:0}; persist(); }
-  quiz(run.ids.map(id=>BYID[id]), "Full exam · " + VERSIONS[v].name, {run:v, clock:true, breakdown:true});
+  quiz(run.ids.map(id=>BYID[id]), "Field season · " + VERSIONS[v].name, {run:v, clock:true, breakdown:true});
 }
 
 /* ---------- THE QUIZ ---------- */
@@ -418,11 +441,11 @@ function quiz(list, title, opts={}){
       $app.querySelector(".bar .right").innerHTML = extra();
       const over = opts.lives && lives <= 0, last = over || i+1 >= list.length;
       document.getElementById("fb").innerHTML = `<div class="feedback ${ok?"good":"bad"}">
-          <span class="verdict">${ok ? "✓ Correct!" : "✗ Incorrect."}</span>
+          <span class="verdict">${ok ? "✓ Correct!" : "✗ Incorrect."}</span><span class="flav">${ok ? esc(pick(OKS)) : esc(pick(BADS))}</span>
           ${ok ? `<p>The answer is <strong>${rightLet}: ${esc(ans(q))}</strong>.</p>`
                : `<p>You chose ${pickLet}: ${esc(q.o[picked])}.</p><p>The correct answer is <strong>${rightLet}: ${esc(ans(q))}</strong>.</p>`}
         </div>
-        <div class="actions"><button class="btn" id="next">${last ? (over ? "Out of strikes…" : "See results") : "Next →"}</button></div>`;
+        <div class="actions"><button class="btn" id="next">${last ? (over ? "Culture shock…" : "See results") : "Next →"}</button></div>`;
       const nx = document.getElementById("next"); nx.focus({preventScroll:true}); nx.onclick = next;
       document.getElementById("fb").scrollIntoView({block:"nearest", behavior:"smooth"});
     }
@@ -443,9 +466,9 @@ function quiz(list, title, opts={}){
     if(opts.lives){
       const rec = score > save.surv; if(rec) save.surv = score;
       head = `${score} correct`; sub = rec ? "A new personal record." : `Your record is ${save.surv}.`;
-      share = `Field Notes · Three Strikes: ${score} right before striking out.`;
+      share = `Field Notes · Culture Shock: ${score} right before culture shock set in.`;
     } else {
-      const verdict = pct===100 ? "Perfect" : pct>=90 ? "Top of the class" : pct>=80 ? "Strong work" : pct>=70 ? "Passing, keep going" : "Keep studying";
+      const verdict = pct===100 ? "Thick description. Perfect." : pct>=90 ? "Key-informant level" : pct>=80 ? "Strong rapport" : pct>=70 ? "Passing, keep observing" : "Back to the field";
       head = `${score} / ${list.length}`; sub = `${pct}% correct · ${verdict}.`;
       if(opts.clock) sub += ` Time: ${Math.floor(elapsed()/60)} min ${elapsed()%60} s.`;
       share = `Field Notes · ${title}: ${score}/${list.length} (${pct}%).`;
@@ -456,7 +479,7 @@ function quiz(list, title, opts={}){
     const tot = t => list.filter(q=>q.t===t).length, got = t => list.filter(q=>q.t===t && !misses.includes(q)).length;
     const breakdown = opts.breakdown ? `<div class="breakdown">${topicsHere.map(t=>`<div class="brow"><span>${esc(TOPICS[t].name)}</span><div class="m"><i style="width:${100*got(t)/tot(t)}%"></i></div><span>${got(t)}/${tot(t)}</span></div>`).join("")}</div>` : "";
     $app.innerHTML = bar(title) + `<div class="result">
-      <div class="eyebrow">Field report</div>
+      <div class="eyebrow">Ethnographic report</div>
       <h2>${head}</h2>
       <p>${sub} ${misses.length ? "The ones to review, with the right answers:" : (opts.lives ? "" : "Nothing missed!")}</p>
       ${breakdown}
@@ -486,7 +509,7 @@ function speedRound(){
   function render(){
     if(n >= deck.length){ deck = shuffle(Q); n = 0; }
     const q = deck[n++], wrong = shuffle([0,1,2,3].filter(k=>k!==q.a))[0], two = shuffle([q.a, wrong]);
-    $app.innerHTML = bar("Speed Round", `<span id="left">${left}s</span><span>Score ${score}</span><span class="streak">Streak ${streak}</span>`) +
+    $app.innerHTML = bar("Rapid Appraisal", `<span id="left">${left}s</span><span>Score ${score}</span><span class="streak">Streak ${streak}</span>`) +
       `<div class="progress time"><i id="tbar" style="width:${100*left/TOTAL}%"></i></div>
       <article class="qcard"><div class="meta"><span>${esc(TOPICS[q.t].name)}</span><span>Wrong answer: −3 seconds</span></div>
         <p class="q">${esc(q.q)}</p>
@@ -518,12 +541,12 @@ function speedRound(){
   function end(){
     over = true; stopTicker(); setKeys(null);
     const rec = score > save.speed; if(rec) save.speed = score; persist(); checkBadges();
-    $app.innerHTML = bar("Speed Round") + `<div class="result"><div class="eyebrow">Time</div><h2>${score} correct</h2>
+    $app.innerHTML = bar("Rapid Appraisal") + `<div class="result"><div class="eyebrow">Time</div><h2>${score} correct</h2>
       <p>${rec ? "New personal best!" : "Your best is " + save.speed + "."} ${misses.length ? "Missed:" : ""}</p>
       ${misses.length ? `<ul class="misslist">${misses.map(q=>`<li><b>${esc(q.q)}</b><span>✓ ${esc(ans(q))}</span></li>`).join("")}</ul>` : ""}
       <div class="actions"><button class="btn ghost" id="share">Copy score</button><button class="btn" id="again">Again</button><button class="btn ghost" id="tohome">Back to notebook</button></div></div>`;
     bindBack(); if(rec && score >= 10) confetti();
-    document.getElementById("share").onclick = e => copyScore(e.currentTarget, `Field Notes · Speed Round: ${score} in 60 seconds.`);
+    document.getElementById("share").onclick = e => copyScore(e.currentTarget, `Field Notes · Rapid Appraisal: ${score} in 60 seconds.`);
     document.getElementById("again").onclick = speedRound; document.getElementById("tohome").onclick = home;
   }
   render();
@@ -537,11 +560,11 @@ function cards(v){
     if(i >= deck.length){
       if(again.length){ deck = shuffle(again); again = []; i = 0; }
       else { save.cards++; persist(); checkBadges(); confetti(40);
-        $app.innerHTML = bar("Flash cards · " + VERSIONS[v].short) + `<div class="result"><div class="eyebrow">Deck</div><h2>Deck cleared</h2><p>You marked every card as known.</p><div class="actions"><button class="btn" id="tohome">Back to notebook</button></div></div>`;
+        $app.innerHTML = bar("Jottings · " + VERSIONS[v].short) + `<div class="result"><div class="eyebrow">Deck</div><h2>Deck cleared</h2><p>You marked every card as known.</p><div class="actions"><button class="btn" id="tohome">Back to notebook</button></div></div>`;
         bindBack(); document.getElementById("tohome").onclick = home; setKeys(null); return; }
     }
     const q = deck[i]; flipped = false;
-    $app.innerHTML = bar("Flash cards · " + VERSIONS[v].short, `<span>${i+1}/${deck.length}</span><span>Again: ${again.length}</span>`) +
+    $app.innerHTML = bar("Jottings · " + VERSIONS[v].short, `<span>${i+1}/${deck.length}</span><span>Again: ${again.length}</span>`) +
       `<div class="card-stage"><button class="fcard" id="fc" aria-label="Flip card">
         <div class="face"><span class="eyebrow">${esc(TOPICS[q.t].name)}</span><div class="big">${esc(q.q)}</div><small class="eyebrow" style="position:static">Tap to flip</small></div>
         <div class="face back"><span class="eyebrow">Answer</span><div class="big">${esc(ans(q))}</div></div>
